@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://dvh78o4y3aq2h"]
+
+[ext_resource type="Script" uid="uid://dcr0mjru6w373" path="res://Scenes and Scripts/chicken.gd" id="1_0bqe7"]
+[ext_resource type="Texture2D" uid="uid://u0jsdj120u2k" path="res://Assets/tbjTHATS_A_LOT_OF_CHICKENS_-_transp_1-1.png" id="1_gxqvq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_811ai"]
+atlas = ExtResource("1_gxqvq")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bqe7"]
+atlas = ExtResource("1_gxqvq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0v6b6"]
+atlas = ExtResource("1_gxqvq")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm03s"]
+atlas = ExtResource("1_gxqvq")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnij6"]
+atlas = ExtResource("1_gxqvq")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16ugd"]
+atlas = ExtResource("1_gxqvq")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4i58x"]
+atlas = ExtResource("1_gxqvq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0v6b6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_811ai")
+}],
+"loop": 1,
+"name": &"Boost",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bqe7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0v6b6")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lm03s")
+}],
+"loop": 0,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dnij6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16ugd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4i58x")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gxqvq"]
+size = Vector2(11, 5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oqy3d"]
+radius = 6.0
+
+[node name="Player" type="Node2D" unique_id=939177041]
+
+[node name="Chicken" type="CharacterBody2D" parent="." unique_id=1479327395]
+scale = Vector2(2, 2)
+script = ExtResource("1_0bqe7")
+
+[node name="ChickenSprite" type="AnimatedSprite2D" parent="Chicken" unique_id=2115318360]
+sprite_frames = SubResource("SpriteFrames_0v6b6")
+animation = &"Boost"
+autoplay = "Idle"
+
+[node name="Feet Collision" type="CollisionShape2D" parent="Chicken" unique_id=1472412297]
+position = Vector2(0.5, 5.5)
+shape = SubResource("RectangleShape2D_gxqvq")
+
+[node name="Body Collision" type="CollisionShape2D" parent="Chicken" unique_id=954113686]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_oqy3d")
+
+[node name="Egg Boost" type="Timer" parent="Chicken" unique_id=835522442]
+wait_time = 10.0
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="Chicken" unique_id=620357589]
+scale = Vector2(0.5, 0.5)
+process_callback = 0
+position_smoothing_enabled = true
+
+[node name="UI" type="Control" parent="Chicken" unique_id=281973969]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Boost Timer" type="Label" parent="Chicken/UI" unique_id=520393355]
+layout_mode = 0
+offset_left = -159.0
+offset_top = -89.0
+offset_right = -119.0
+offset_bottom = -66.0
+text = "EGG BOOST: 10"
